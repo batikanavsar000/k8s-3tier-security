@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 640" font-family="Arial, sans-serif">
+  <rect width="860" height="640" fill="#0f172a"/>
+  <text x="430" y="38" fill="#38bdf8" font-size="22" font-weight="bold" text-anchor="middle">Kubernetes 3-Tier — Zero-Trust Network Policies</text>
+  <text x="430" y="62" fill="#94a3b8" font-size="13" text-anchor="middle">Default-deny, then least-privilege allow — identity (label) based, not IP based</text>
+
+  <!-- User -->
+  <rect x="345" y="88" width="170" height="40" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+  <text x="430" y="113" fill="#e2e8f0" font-size="14" text-anchor="middle">User / Internet</text>
+
+  <!-- Frontend -->
+  <rect x="270" y="168" width="320" height="88" rx="10" fill="#065f46" fill-opacity="0.15" stroke="#10b981" stroke-width="2"/>
+  <text x="430" y="192" fill="#34d399" font-size="15" font-weight="bold" text-anchor="middle">FRONTEND  (tier: frontend)</text>
+  <text x="430" y="214" fill="#cbd5e1" font-size="12" text-anchor="middle">nginx · 2 replicas · NodePort</text>
+  <text x="430" y="234" fill="#94a3b8" font-size="11" text-anchor="middle">Policy: reachable by anyone (entry point)</text>
+
+  <!-- Backend -->
+  <rect x="270" y="296" width="320" height="88" rx="10" fill="#7c2d12" fill-opacity="0.15" stroke="#fb923c" stroke-width="2"/>
+  <text x="430" y="320" fill="#fdba74" font-size="15" font-weight="bold" text-anchor="middle">BACKEND  (tier: backend)</text>
+  <text x="430" y="342" fill="#cbd5e1" font-size="12" text-anchor="middle">httpd · 2 replicas · ClusterIP</text>
+  <text x="430" y="362" fill="#94a3b8" font-size="11" text-anchor="middle">Policy: only from frontend, port 80</text>
+
+  <!-- Database -->
+  <rect x="270" y="424" width="320" height="88" rx="10" fill="#7f1d1d" fill-opacity="0.15" stroke="#f87171" stroke-width="2"/>
+  <text x="430" y="448" fill="#fca5a5" font-size="15" font-weight="bold" text-anchor="middle">DATABASE  (tier: database)</text>
+  <text x="430" y="470" fill="#cbd5e1" font-size="12" text-anchor="middle">redis · 1 replica · ClusterIP</text>
+  <text x="430" y="490" fill="#94a3b8" font-size="11" text-anchor="middle">Policy: only from backend, port 6379</text>
+
+  <!-- Allowed arrows -->
+  <line x1="430" y1="128" x2="430" y2="168" stroke="#10b981" stroke-width="2.5" marker-end="url(#g)"/>
+  <line x1="430" y1="256" x2="430" y2="296" stroke="#fb923c" stroke-width="2.5" marker-end="url(#o)"/>
+  <text x="446" y="280" fill="#fb923c" font-size="11">allow</text>
+  <line x1="430" y1="384" x2="430" y2="424" stroke="#f87171" stroke-width="2.5" marker-end="url(#r)"/>
+  <text x="446" y="408" fill="#f87171" font-size="11">allow</text>
+
+  <!-- Attacker blocked -->
+  <rect x="30" y="424" width="150" height="60" rx="8" fill="#1e293b" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <text x="105" y="450" fill="#e2e8f0" font-size="12" text-anchor="middle">Rogue pod</text>
+  <text x="105" y="468" fill="#94a3b8" font-size="10" text-anchor="middle">(no valid label)</text>
+  <line x1="180" y1="458" x2="268" y2="462" stroke="#f87171" stroke-width="2.5" stroke-dasharray="6,4"/>
+  <text x="225" y="450" fill="#f87171" font-size="15" text-anchor="middle">✕</text>
+  <text x="212" y="492" fill="#f87171" font-size="10" text-anchor="middle">blocked by default-deny</text>
+
+  <!-- takeaway -->
+  <text x="430" y="560" fill="#38bdf8" font-size="13" font-weight="bold" text-anchor="middle">Each tier accepts traffic ONLY from the tier above it.</text>
+  <text x="430" y="582" fill="#94a3b8" font-size="12" text-anchor="middle">A compromised pod cannot move laterally — the database is reachable only from the backend.</text>
+  <text x="430" y="610" fill="#64748b" font-size="11" text-anchor="middle">Same defense-in-depth model as AWS security groups, applied at the pod level.</text>
+
+  <defs>
+    <marker id="g" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#10b981"/></marker>
+    <marker id="o" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#fb923c"/></marker>
+    <marker id="r" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#f87171"/></marker>
+  </defs>
+</svg>
